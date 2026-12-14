@@ -1,0 +1,124 @@
+/* L-ZY Beauty World. Concept: the makeup artist's face chart and an eyeshadow palette.
+   Night ground with the logo magenta. Contrast ratios are calculated. */
+:root {
+  --night: #241520;        /* page ground */
+  --night-2: #33202E;      /* palette case */
+  --text: #F7EEF3;         /* 15.6 on night */
+  --soft: #D6C3CE;         /* 10.0 on night */
+  --rose: #E0479A;         /* logo magenta, lit: 4.9 on night (large text and buttons only) */
+  --rose-hover: #EA6BAF;
+  --blush: #F4B6D2;        /* 10.6 on night */
+  --paper: #FFFFFF;
+  --paper-ink: #241520;    /* 17.3 on paper */
+  --paper-muted: #5A4D54;  /* 8.0 on paper */
+  --magenta: #A3165A;      /* 7.0 on paper */
+  --danger: #FFB3C1;
+  --display: "Bodoni Moda", Didot, Georgia, serif;
+  --body: "Jost", system-ui, sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 1.0625rem/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+::selection { background: var(--rose); color: var(--night); }
+svg { display: block; max-width: 100%; }
+a { color: var(--blush); text-underline-offset: 4px; }
+a:hover { color: var(--paper); }
+:focus-visible { outline: 2px solid var(--blush); outline-offset: 4px; }
+.paper :focus-visible { outline-color: var(--magenta); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0 0 var(--s4); text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 1.3rem + 3.6vw, 3.75rem); }
+h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); }
+h3 { font-size: 1.5rem; }
+em { font-style: italic; color: var(--blush); }
+p { margin: 0 0 var(--s4); max-width: 58ch; text-wrap: pretty; }
+.wrap { width: min(100% - 32px, 1200px); margin-inline: auto; }
+
+.demo-bar { max-width: none; margin: 0; padding: var(--s2) var(--s4); text-align: center; font-size: 0.9375rem; background: var(--paper); color: var(--paper-ink); }
+
+/* Masthead: centred italic name, nav beneath, like a beauty magazine cover. */
+.mast { text-align: center; padding: var(--s6) 0 var(--s4); }
+.mast .name { font-family: var(--display); font-style: italic; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); color: var(--text); text-decoration: none; }
+.mast ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s5); list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.mast a:not(.name) { display: inline-block; padding: var(--s3) 0; color: var(--soft); text-decoration: none; }
+.mast a:not(.name):hover, .mast a[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--rose); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--s3) var(--s6); border-radius: 999px; font: 600 1rem var(--body); text-decoration: none; cursor: pointer; border: 2px solid var(--rose); transition: background-color 200ms ease, color 200ms ease; }
+.btn-rose { background: var(--rose); color: var(--night); }
+.btn-rose:hover { background: var(--rose-hover); border-color: var(--rose-hover); color: var(--night); }
+.btn-line { background: transparent; color: var(--text); }
+.btn-line:hover { background: var(--night-2); color: var(--text); }
+.paper .btn-rose { background: var(--magenta); border-color: var(--magenta); color: var(--paper); }
+.paper .btn-rose:hover { background: #86114A; border-color: #86114A; color: var(--paper); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+
+/* Hero: a giant wordmark beside an annotated face chart. */
+.hero { padding: var(--s6) 0 var(--s8); }
+.hero .wrap { display: grid; gap: var(--s6); align-items: center; }
+@media (min-width: 920px) { .hero .wrap { grid-template-columns: 1.1fr 1fr; } }
+.wordmark { font-family: var(--display); font-weight: 600; font-size: clamp(6rem, 3rem + 14vw, 13rem); line-height: 0.82; letter-spacing: -0.04em; color: var(--rose); margin: 0 0 var(--s5); }
+.lead { font-size: 1.1875rem; color: var(--soft); }
+.chart { width: 100%; max-width: 520px; margin-inline: auto; }
+.chart text { font-family: var(--body); font-size: 15px; fill: var(--soft); }
+
+section { padding: var(--s8) 0; }
+.paper { background: var(--paper); color: var(--paper-ink); }
+.paper p, .paper .hint { color: var(--paper-muted); }
+.paper a { color: var(--magenta); }
+.paper em { color: var(--magenta); }
+
+/* The palette: services as eyeshadow pans in a case. */
+.case { background: var(--night-2); border-radius: 28px; padding: var(--s6); display: grid; gap: var(--s6) var(--s5); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.pan { text-align: center; }
+.pan .dot { width: 112px; height: 112px; border-radius: 50%; margin: 0 auto var(--s4); background: var(--c); }
+.pan h3 { font-size: 1.25rem; margin-bottom: var(--s2); }
+.pan p { font-size: 0.9375rem; color: var(--soft); margin: 0 auto var(--s2); }
+.pan .cost { font-family: var(--display); font-size: 1.375rem; color: var(--blush); margin: 0; }
+
+/* Class timetable: length drawn as weeks. */
+.classes { display: grid; gap: var(--s5); }
+.class-row { display: grid; gap: var(--s3) var(--s5); align-items: center; padding: var(--s5) 0; }
+@media (min-width: 760px) { .class-row { grid-template-columns: 1.2fr 1fr auto; } }
+.class-row h3 { margin: 0; }
+.class-row p { margin: var(--s1) 0 0; }
+.weeks { display: flex; gap: 6px; align-items: center; }
+.weeks span { width: 40px; height: 14px; border-radius: 7px; background: var(--magenta); }
+.weeks span.day { width: 14px; }
+.weeks small { margin-left: var(--s2); color: var(--paper-muted); font-size: 0.9375rem; }
+.fee { font-family: var(--display); font-size: 1.75rem; color: var(--paper-ink); }
+
+.split { display: grid; gap: var(--s6); align-items: start; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1.1fr; } }
+
+form { display: grid; gap: var(--s5); }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend, label { display: block; font-weight: 600; margin-bottom: var(--s2); }
+input, select, textarea { width: 100%; min-height: 48px; padding: var(--s3) var(--s4); font: inherit; color: var(--text); background: var(--night-2); border: 1px solid #8C7484; border-radius: 12px; }
+input::-webkit-calendar-picker-indicator { filter: invert(1); }
+.paper input, .paper select { color: var(--paper-ink); background: var(--paper); border-color: #8A7A83; }
+.hint { font-size: 0.9375rem; color: var(--soft); margin: var(--s1) 0 0; }
+/* Service picker: each choice is a pan. */
+.pans { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s3); }
+.pans label { position: relative; display: grid; justify-items: center; gap: var(--s2); padding: var(--s4) var(--s2); border-radius: 16px; border: 2px solid transparent; cursor: pointer; text-align: center; font-weight: 400; margin: 0; background: var(--night-2); }
+.pans input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pans .dot { width: 48px; height: 48px; border-radius: 50%; background: var(--c); }
+.pans label:has(input:checked) { border-color: var(--rose); }
+.pans label:has(input:focus-visible) { outline: 2px solid var(--blush); outline-offset: 2px; }
+.pans small { color: var(--blush); }
+.status { min-height: 1.5em; font-weight: 600; color: var(--blush); margin: 0; }
+.status.err { color: var(--danger); }
+.paper .status { color: var(--magenta); }
+
+details { padding: var(--s4) 0; border-bottom: 1px solid #5C4656; }
+summary { cursor: pointer; font-family: var(--display); font-size: 1.25rem; padding: var(--s2) 0; }
+details p { color: var(--soft); margin: var(--s2) 0 0; }
+
+.photo { aspect-ratio: 4 / 5; border-radius: 200px 200px 16px 16px; background: var(--night-2); display: grid; place-items: center; padding: var(--s6); text-align: center; color: var(--soft); }
+
+.foot { padding: var(--s8) 0 var(--s6); text-align: center; }
+.foot .big { font-family: var(--display); font-style: italic; font-size: clamp(2.25rem, 1.2rem + 4.5vw, 4.5rem); color: var(--text); margin-bottom: var(--s3); }
+.foot .tel { font-size: 1.5rem; color: var(--rose); text-decoration: none; font-family: var(--display); }
+.foot ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s5); list-style: none; padding: 0; margin: var(--s6) 0 0; }
+.foot li a, .foot li { display: inline-block; padding: 10px 0; color: var(--soft); }
+.foot p { margin-inline: auto; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
